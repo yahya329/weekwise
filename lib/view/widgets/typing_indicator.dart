@@ -52,7 +52,8 @@ class _TypingIndicatorState extends State<TypingIndicator>
               builder: (context, _) => Row(
                 mainAxisSize: MainAxisSize.min,
                 children: List.generate(3, (i) {
-                  final wave = math.sin((_controller.value * 2 * math.pi) - i * 0.9);
+                  final wave =
+                      math.sin((_controller.value * 2 * math.pi) - i * 0.9);
                   return Container(
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     width: 7,

@@ -1,7 +1,7 @@
 import 'chat_models.dart';
 
 /// Demo-only backend. It does not contact Gemini or persist events.
-/// Supported demo messages: "OS quiz next Monday at 11 PM", 
+/// Supported demo messages: "OS quiz next Monday at 11 PM",
 /// "ML assignment tomorrow at 8 PM", and "simulate error".
 class MockChatGateway implements ChatGateway {
   @override
@@ -27,15 +27,15 @@ class MockChatGateway implements ChatGateway {
             '“OS quiz next Monday at 11 PM”.',
       );
     }
-    final course = input.contains('operating systems') ||
-            RegExp(r'\bos\b').hasMatch(input)
-        ? 'Operating Systems'
-        : input.contains('mobile')
-            ? 'Mobile Computing'
-            : input.contains('machine learning') ||
-                    RegExp(r'\bml\b').hasMatch(input)
-                ? 'Machine Learning'
-                : 'General';
+    final course =
+        input.contains('operating systems') || RegExp(r'\bos\b').hasMatch(input)
+            ? 'Operating Systems'
+            : input.contains('mobile')
+                ? 'Mobile Computing'
+                : input.contains('machine learning') ||
+                        RegExp(r'\bml\b').hasMatch(input)
+                    ? 'Machine Learning'
+                    : 'General';
     final action = AcademicAction(
       id: 'preview-${DateTime.now().microsecondsSinceEpoch}',
       title: '$course $type',
@@ -98,12 +98,16 @@ class MockChatGateway implements ChatGateway {
   }
 
   String? _resolveTime(String input) {
-    final match = RegExp(r'\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b')
-        .firstMatch(input);
+    final match =
+        RegExp(r'\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b').firstMatch(input);
     if (match == null) return null;
     final hour = int.tryParse(match.group(1)!);
     final minute = int.tryParse(match.group(2) ?? '0');
-    if (hour == null || minute == null || hour < 1 || hour > 12 || minute > 59) {
+    if (hour == null ||
+        minute == null ||
+        hour < 1 ||
+        hour > 12 ||
+        minute > 59) {
       return null;
     }
     return '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')} ${match.group(3)!.toUpperCase()}';
@@ -112,8 +116,18 @@ class MockChatGateway implements ChatGateway {
   String _dateLabel(DateTime d) {
     const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${week[d.weekday - 1]}, ${d.day} ${months[d.month - 1]} ${d.year}';
   }

@@ -284,8 +284,10 @@ class _ChatScreenState extends State<ChatScreen> {
                   fontWeight: FontWeight.bold,
                   letterSpacing: 1.8)),
           const SizedBox(height: 15),
-          _sidebarSuggestion('OS quiz next Monday at 11 PM', Icons.school_outlined),
-          _sidebarSuggestion('ML assignment tomorrow at 8 PM', Icons.assignment_outlined),
+          _sidebarSuggestion(
+              'OS quiz next Monday at 11 PM', Icons.school_outlined),
+          _sidebarSuggestion(
+              'ML assignment tomorrow at 8 PM', Icons.assignment_outlined),
           _sidebarSuggestion('simulate error', Icons.bug_report_outlined),
           const Spacer(),
           const Divider(color: _border),
@@ -356,8 +358,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         color: Colors.white)),
                 SizedBox(height: 2),
                 Text('Your academic copilot',
-                    style: TextStyle(
-                        color: Color(0xFF99ABC7), fontSize: 12)),
+                    style: TextStyle(color: Color(0xFF99ABC7), fontSize: 12)),
               ],
             ),
           ),
@@ -387,8 +388,11 @@ class _ChatScreenState extends State<ChatScreen> {
     return ListView.builder(
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(17, 19, 17, 24),
-      itemCount: 1 + (_messages.length == 1 ? 1 : 0) +
-          _messages.length + (_busy ? 1 : 0) + (_failedInput != null ? 1 : 0),
+      itemCount: 1 +
+          (_messages.length == 1 ? 1 : 0) +
+          _messages.length +
+          (_busy ? 1 : 0) +
+          (_failedInput != null ? 1 : 0),
       itemBuilder: (context, index) {
         if (index == 0) {
           return const Padding(
@@ -474,9 +478,10 @@ class _ChatScreenState extends State<ChatScreen> {
         spacing: 8,
         runSpacing: 8,
         children: [
-          _suggestionChip('OS quiz next Monday at 11 PM', Icons.school_outlined),
-          _suggestionChip('ML assignment tomorrow at 8 PM',
-              Icons.assignment_outlined),
+          _suggestionChip(
+              'OS quiz next Monday at 11 PM', Icons.school_outlined),
+          _suggestionChip(
+              'ML assignment tomorrow at 8 PM', Icons.assignment_outlined),
           _suggestionChip('simulate error', Icons.bug_report_outlined),
         ],
       ),

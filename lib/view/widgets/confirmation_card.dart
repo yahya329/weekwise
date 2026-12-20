@@ -154,8 +154,7 @@ class _Detail extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(value,
-                style: const TextStyle(
-                    color: Color(0xFFD2E3E6), fontSize: 13)),
+                style: const TextStyle(color: Color(0xFFD2E3E6), fontSize: 13)),
           ),
         ],
       );
