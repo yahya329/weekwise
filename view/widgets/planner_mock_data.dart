@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 
 // 7alat el event (Lsa gay, khelis, fat)
 enum EventStatus { upcoming, completed, missed }
@@ -163,3 +162,7 @@ class PlannerMockData {
           AssessmentItem(id: 'a3', title: 'Lab Assignment 1', achievedPoints: 9.0, totalPoints: 10.0, isGraded: true),
           AssessmentItem(id: 'a4', title: 'Final Project', achievedPoints: 0.0, totalPoints: 60.0, isGraded: false),
         ],
+      ),
+    ];
+  }
+}
