@@ -1,2 +1,14 @@
+# Flutter/Dart generated files
 .dart_tool/
+.build/
+build/
+
+# IDE files
 .idea/
+.vscode/
+
+# Widget Preview related
+.widget_preview/
+
+# Project handoff document
+/docs/PROJECT_RECORD.md
