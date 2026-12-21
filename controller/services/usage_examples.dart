@@ -5,12 +5,17 @@ import 'conflict_checker.dart';
 import 'reminder_service.dart';
 import 'event_status_service.dart';
 
+void main() {
+  showUsageExample();
+}
+
 void showUsageExample() {
   print('--- Weekwise Services Usage Example ---');
 
   try {
     // 1. AI provides a date string
-    final aiDateString = '2024-12-15T10:00:00';
+    final aiDateString =
+        DateTime.now().add(const Duration(days: 7)).toIso8601String();
     final resolvedDate = DateResolver.resolveDateTime(aiDateString);
     print('Resolved Date: $resolvedDate');
 
@@ -50,7 +55,6 @@ void showUsageExample() {
     // 6. Check current status
     final currentStatus = EventStatusService.determineStatus(newExam);
     print('Current Status: ${currentStatus.name}');
-
   } catch (e) {
     print('Error: $e');
   }
