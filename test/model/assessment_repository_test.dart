@@ -1,3 +1,4 @@
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weekwise/model/database/app_database.dart';
 import 'package:weekwise/model/entities/assessment.dart';
@@ -79,5 +80,39 @@ void main() {
     await courses.deleteCourse(courseId);
 
     expect(await repository.getAllAssessments(), isEmpty);
+  });
+
+  test('returns all assessments', () async {
+    await repository.addAssessment(midterm());
+    await repository.addAssessment(
+      Assessment(
+        courseId: courseId,
+        type: AssessmentType.quiz,
+        title: 'Quiz 1',
+        totalGrade: 10,
+      ),
+    );
+
+    final result = await repository.getAllAssessments();
+
+    expect(result, hasLength(2));
+  });
+
+  test('returns null when assessment does not exist', () async {
+    final result = await repository.getAssessmentById(999);
+
+    expect(result, isNull);
+  });
+
+  test('does not update an assessment without an id', () async {
+    final result = await repository.updateAssessment(midterm());
+
+    expect(result, isFalse);
+  });
+
+  test('returns zero when deleting a non-existing assessment', () async {
+    final result = await repository.deleteAssessment(999);
+
+    expect(result, 0);
   });
 }

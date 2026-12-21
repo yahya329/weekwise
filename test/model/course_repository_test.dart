@@ -1,3 +1,4 @@
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:weekwise/model/database/app_database.dart';
 import 'package:weekwise/model/entities/course.dart';
@@ -40,14 +41,19 @@ void main() {
   test('updates a course', () async {
     final id = await repository.addCourse(const Course(name: 'Old'));
 
-    final updated = await repository.updateCourse(Course(id: id, name: 'New'));
+    final updated = await repository.updateCourse(
+      Course(id: id, name: 'New'),
+    );
 
     expect(updated, isTrue);
     expect((await repository.getCourseById(id))!.name, 'New');
   });
 
   test('does not update a course without an id', () async {
-    expect(await repository.updateCourse(const Course(name: 'X')), isFalse);
+    expect(
+      await repository.updateCourse(const Course(name: 'X')),
+      isFalse,
+    );
   });
 
   test('deletes a course', () async {
@@ -55,5 +61,17 @@ void main() {
 
     expect(await repository.deleteCourse(id), 1);
     expect(await repository.getCourseById(id), isNull);
+  });
+
+  test('returns null when course does not exist', () async {
+    final course = await repository.getCourseById(999);
+
+    expect(course, isNull);
+  });
+
+  test('returns zero when deleting a non-existing course', () async {
+    final deletedRows = await repository.deleteCourse(999);
+
+    expect(deletedRows, 0);
   });
 }
